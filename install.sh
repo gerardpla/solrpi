@@ -10,8 +10,7 @@ echo -e "\nStopping solrpi system service"
 sudo systemctl stop solrpi 2> /dev/null
 
 TARGET_DIR=/usr/local/solrpi
-sudo mkdir -p $TARGET_DIR
-sudo chown $(id -u):$(id -g) $TARGET_DIR
+sudo install -d $TARGET_DIR -o $(id -u) -g $(id -g)
 
 echo -e "\n(1/5) Installing required packages"
 sudo apt-get install python3-pip virtualenv -y
@@ -25,8 +24,7 @@ $TARGET_DIR/.venv/bin/python3 -m pip install -r requirements_base.txt -r require
 # TODO install generated package using pip?
 echo -e "\n(4/5) Installing solrpi application"
 cp -r solrpi $TARGET_DIR
-cp solrpi_main.py $TARGET_DIR
-chmod 664 $TARGET_DIR/solrpi_main.py
+install solrpi_main.py $TARGET_DIR -m 664
 
 echo -e "\n(5/5) Installing solrpi system service"
 sudo cp service/solrpi.service /etc/systemd/system/
